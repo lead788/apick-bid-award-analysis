@@ -1,0 +1,92 @@
+{
+  "id": "apick-bid-award-analysis",
+  "bin": "bid-award-analysis",
+  "title": "낙찰 결과 분석표",
+  "description": "낙찰 결과를 모아 업체별 낙찰 건수·낙찰금액을 집계해 경쟁사 수주 현황을 봅니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "biz-type",
+      "help": "업무 구분",
+      "default": "용역",
+      "choices": [
+        "물품",
+        "공사",
+        "용역",
+        "외자"
+      ]
+    },
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/bid_award",
+      "params": {
+        "bizType": "{opt.biz-type}",
+        "pageNo": "{opt.page}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "공고번호",
+      "path": [
+        "bidNtceNo",
+        "notice_no"
+      ]
+    },
+    {
+      "name": "공고명",
+      "path": [
+        "bidNtceNm",
+        "title"
+      ],
+      "fmt": "cut:50"
+    },
+    {
+      "name": "낙찰업체",
+      "path": [
+        "bidwinnrNm",
+        "winner"
+      ]
+    },
+    {
+      "name": "낙찰금액",
+      "path": [
+        "sucsfbidAmt",
+        "amount"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "낙찰률",
+      "path": [
+        "sucsfbidRate",
+        "rate"
+      ],
+      "fmt": "pct"
+    }
+  ],
+  "rows": {
+    "path": [
+      "items",
+      "results"
+    ]
+  },
+  "summary": [
+    {
+      "type": "sum",
+      "col": "낙찰금액",
+      "title": "낙찰금액 합계(원)"
+    }
+  ],
+  "noInputColumn": true
+}

@@ -1,0 +1,42 @@
+{
+  "sampleKind": "none",
+  "sampleFile": "sample.txt",
+  "sampleOptions": {
+    "biz-type": "용역"
+  },
+  "mock": {
+    "/rest/bid_award": {
+      "items": [
+        {
+          "bidNtceNo": "20261000001",
+          "bidNtceNm": "예시 구축 용역",
+          "bidwinnrNm": "예시시스템(주)",
+          "sucsfbidAmt": 48500000,
+          "sucsfbidRate": 97
+        }
+      ],
+      "cost": 50
+    }
+  },
+  "expect": {
+    "낙찰업체": "예시시스템(주)",
+    "낙찰금액": "48,500,000"
+  },
+  "expectedRows": [
+    {
+      "공고번호": "20261000001",
+      "공고명": "예시 구축 용역",
+      "낙찰업체": "예시시스템(주)",
+      "낙찰금액": "48,500,000",
+      "낙찰률": "97%",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/bid_award"
+  ],
+  "expectedFirstParams": {
+    "bizType": "용역",
+    "pageNo": "1"
+  }
+}
