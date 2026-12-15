@@ -2,7 +2,9 @@
   "sampleKind": "none",
   "sampleFile": "sample.txt",
   "sampleOptions": {
-    "biz-type": "용역"
+    "biz-type": "용역",
+    "start": "20261201",
+    "end": "20261207"
   },
   "mock": {
     "/rest/bid_award": {
@@ -27,6 +29,8 @@
       "공고번호": "20261000001",
       "공고명": "예시 구축 용역",
       "낙찰업체": "예시시스템(주)",
+      "낙찰 건수": "",
+      "점유율(%)": "",
       "낙찰금액": "48,500,000",
       "낙찰률": "97%",
       "처리상태": "완료"
@@ -37,6 +41,8 @@
   ],
   "expectedFirstParams": {
     "bizType": "용역",
+    "startDate": "20261201",
+    "endDate": "20261207",
     "pageNo": "1"
   }
 }

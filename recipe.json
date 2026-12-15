@@ -20,6 +20,16 @@
       ]
     },
     {
+      "name": "start",
+      "help": "조회 시작일 YYYYMMDD",
+      "required": true
+    },
+    {
+      "name": "end",
+      "help": "조회 종료일 YYYYMMDD",
+      "required": true
+    },
+    {
       "name": "page",
       "help": "쪽 번호",
       "default": "1"
@@ -31,6 +41,8 @@
       "endpoint": "/rest/bid_award",
       "params": {
         "bizType": "{opt.biz-type}",
+        "startDate": "{opt.start}",
+        "endDate": "{opt.end}",
         "pageNo": "{opt.page}"
       }
     }
@@ -55,14 +67,30 @@
       "name": "낙찰업체",
       "path": [
         "bidwinnrNm",
-        "winner"
+        "winner",
+        "name"
       ]
+    },
+    {
+      "name": "낙찰 건수",
+      "path": [
+        "wins"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "점유율(%)",
+      "path": [
+        "share_pct"
+      ],
+      "fmt": "num"
     },
     {
       "name": "낙찰금액",
       "path": [
         "sucsfbidAmt",
-        "amount"
+        "amount",
+        "amount_total"
       ],
       "fmt": "won"
     },
@@ -78,7 +106,8 @@
   "rows": {
     "path": [
       "items",
-      "results"
+      "results",
+      "competitors"
     ]
   },
   "summary": [
